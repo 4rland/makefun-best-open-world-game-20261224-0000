@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Emberlight Vale</title>
+<meta name="description" content="Emberlight Vale — an open-world dusk ride through Harrowfen Vale. Gather Sun Shards, wake the three beacons." />
+<style>
+  :root { color-scheme: dark; }
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #12160f;
+    overflow: hidden;
+  }
+  body {
+    display: grid;
+    place-items: center;
+    font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+  }
+  #frame {
+    position: relative;
+    width: min(100vw, calc(100vh * 16 / 9));
+    aspect-ratio: 16 / 9;
+    box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6);
+  }
+  canvas#game {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background: #4f6c3d;
+    cursor: crosshair;
+    image-rendering: auto;
+  }
+  .stamp {
+    position: absolute;
+    left: 14px;
+    bottom: 10px;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: rgba(244, 234, 210, 0.42);
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+  <div id="frame">
+    <canvas id="game" width="1280" height="720" aria-label="Emberlight Vale — a top-down open world of dusk roads, beacons and a sand buggy."></canvas>
+    <div class="stamp">EMBERLIGHT VALE · HARROWFEN · ONE SEED</div>
+  </div>
+  <noscript>This game needs JavaScript. Everything is local: no network, no assets.</noscript>
+  <script>
+    window.addEventListener('error', (e) => {
+      document.title = 'JS ERROR: ' + (e.message || 'unknown') + ' @ ' + (e.filename || '') + ':' + (e.lineno || 0);
+    });
+    window.addEventListener('unhandledrejection', (e) => {
+      document.title = 'JS REJECT: ' + (e.reason && e.reason.message ? e.reason.message : String(e.reason));
+    });
+  </script>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

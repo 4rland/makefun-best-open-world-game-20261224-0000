@@ -1,0 +1,6 @@
+[
+  { "name": "1-valley.jpg", "query": "?shot=valley" },
+  { "name": "2-map.jpg", "query": "?shot=map" },
+  { "name": "3-drive.jpg", "query": "?shot=drive" },
+  { "name": "4-beacon.jpg", "query": "?shot=beacon" }
+]
